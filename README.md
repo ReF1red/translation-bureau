@@ -25,3 +25,5 @@
 3. При первой настройке скопировать `src/main/resources/database.properties.example` в `src/main/resources/database.properties`. Указать адрес, порт, имя базы, пользователя и пароль.
 4. Открыть папку проекта в IDE как Maven-проект, выбрать JDK 21 и загрузить зависимости из `pom.xml`.
 5. Запустить `bureau.fx.FxMain` или выполнить `mvn javafx:run`. Для консольной версии запустить `bureau.Main`.
+
+Сервер КР №3 запускается отдельно через Docker Compose. [Запуск и вход](backend/README.md).
