@@ -28,15 +28,27 @@ public class OrderController {
     @GetMapping("/{id}")
     public OrderView get(@PathVariable UUID id) { return orders.get(id); }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
-    public OrderView create(@Valid @RequestBody OrderInput input) { return orders.create(input); }
+    public OrderView create(@Valid @RequestBody OrderInput input) {
+        return orders.create(input);
+    }
     @PutMapping("/{id}")
-    public OrderView edit(@PathVariable UUID id, @Valid @RequestBody OrderInput input) { return orders.update(id,input); }
+    public OrderView edit(@PathVariable UUID id, @Valid @RequestBody OrderInput input) {
+        return orders.update(id,input);
+    }
     @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void archive(@PathVariable UUID id, @RequestParam(required=false) Long version) { orders.archive(id,true,version); }
+    public void archive(@PathVariable UUID id, @RequestParam(required=false) Long version) {
+        orders.archive(id,true,version);
+    }
     @PostMapping("/{id}/restore") @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void restore(@PathVariable UUID id, @RequestParam(required=false) Long version) { orders.archive(id,false,version); }
+    public void restore(@PathVariable UUID id, @RequestParam(required=false) Long version) {
+        orders.archive(id,false,version);
+    }
     @DeleteMapping("/{id}/permanent") @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable UUID id, @RequestParam(required=false) Long version) { orders.delete(id,version); }
+    public void delete(@PathVariable UUID id, @RequestParam(required=false) Long version) {
+        orders.delete(id,version);
+    }
     @PostMapping("/bulk")
-    public BulkResult bulk(@Valid @RequestBody BulkInput input) { return bulk.apply(input); }
+    public BulkResult bulk(@Valid @RequestBody BulkInput input) {
+        return bulk.apply(input);
+    }
 }
