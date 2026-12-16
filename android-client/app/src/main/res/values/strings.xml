@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Бюро переводов</string>
+    <string name="login_title">Вход для сотрудников</string>
+    <string name="email">Электронная почта</string>
+    <string name="password">Пароль</string>
+    <string name="sign_in">Войти</string>
+    <string name="logout">Выйти</string>
+    <string name="change_password">Сменить пароль</string>
+    <string name="initial_password">Перед началом работы замените временный пароль.</string>
+    <string name="old_password">Текущий пароль</string>
+    <string name="new_password">Новый пароль</string>
+    <string name="confirm_password">Повторите новый пароль</string>
+    <string name="password_rules">От 4 символов, не больше 72 байт</string>
+    <string name="cancel">Отмена</string>
+    <string name="working">Подождите…</string>
+    <string name="orders">Заказы на перевод</string>
+    <string name="clients">Клиенты</string>
+    <string name="analytics">Аналитика</string>
+    <string name="staff">Сотрудники</string>
+    <string name="audit">Журнал действий</string>
+    <string name="menu">Главное меню</string>
+    <string name="admin">Администратор</string>
+    <string name="manager">Менеджер</string>
+    <string name="viewer">Наблюдатель</string>
+</resources>

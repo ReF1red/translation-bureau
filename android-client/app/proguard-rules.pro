@@ -1,0 +1,2 @@
+-keep class bureau.android.model.** { *; }
+-keepattributes Signature,*Annotation*

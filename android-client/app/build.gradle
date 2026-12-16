@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+def debugApi = project.findProperty('BUREAU_DEBUG_API_URL') ?: 'http://10.0.2.2:8081/api/'
+def releaseApi = project.findProperty('BUREAU_API_URL') ?: 'https://example.invalid/api/'
+if (!releaseApi.startsWith('https://')) {
+    throw new GradleException('Для release нужен HTTPS.')
+}
+
+android {
+    namespace 'bureau.android'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'bureau.android'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            buildConfigField 'String', 'API_BASE_URL', '"' + debugApi + '"'
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            buildConfigField 'String', 'API_BASE_URL', '"' + releaseApi + '"'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+}

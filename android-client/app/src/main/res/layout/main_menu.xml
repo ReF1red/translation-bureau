@@ -1,0 +1,63 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <TextView style="@style/Heading" android:text="@string/menu" />
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/profileEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/role"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/analytics"
+        style="@style/Section"
+        android:text="@string/analytics" />
+
+    <Button
+        android:id="@+id/orders"
+        style="@style/Section"
+        android:text="@string/orders" />
+
+    <Button
+        android:id="@+id/clients"
+        style="@style/Section"
+        android:text="@string/clients" />
+
+    <Button
+        android:id="@+id/staff"
+        style="@style/Section"
+        android:text="@string/staff" />
+
+    <Button
+        android:id="@+id/audit"
+        style="@style/Section"
+        android:text="@string/audit" />
+
+    <Button
+        android:id="@+id/change"
+        style="@style/PrimaryButton"
+        android:text="@string/change_password" />
+
+    <Button
+        android:id="@+id/logout"
+        style="@style/FlatButton"
+        android:text="@string/logout" />
+</LinearLayout>
