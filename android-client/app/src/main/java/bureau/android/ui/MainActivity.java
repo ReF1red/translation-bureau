@@ -37,6 +37,9 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, back);
 
         binding.login.signIn.setOnClickListener(v -> login());
+        binding.menu.analytics.setOnClickListener(v -> startActivity(new Intent(this, AnalyticsActivity.class)));
+        binding.menu.staff.setOnClickListener(v -> startActivity(new Intent(this, StaffActivity.class)));
+        binding.menu.audit.setOnClickListener(v -> startActivity(new Intent(this, AuditActivity.class)));
         binding.menu.orders.setOnClickListener(v -> startActivity(new Intent(this, OrdersActivity.class)));
         binding.menu.clients.setOnClickListener(v -> startActivity(new Intent(this, ClientsActivity.class)));
         binding.menu.change.setOnClickListener(v -> model.openPasswordForm());

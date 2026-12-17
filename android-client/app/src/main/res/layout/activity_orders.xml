@@ -37,6 +37,13 @@
         <Button android:id="@+id/create" style="@style/Action" android:text="@string/create_order" />
     </LinearLayout>
 
+    <LinearLayout android:id="@+id/selection" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone">
+        <Button android:id="@+id/bulk" style="@style/Action" />
+        <Button android:id="@+id/clearSelection" style="@style/FlatButton" android:layout_width="wrap_content"
+            android:textSize="14sp" android:text="@string/clear_selection" />
+    </LinearLayout>
+
     <TextView android:id="@+id/message" style="@style/Body" android:paddingHorizontal="16dp" android:visibility="gone" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout

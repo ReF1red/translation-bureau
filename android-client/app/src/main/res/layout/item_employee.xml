@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Item">
+    <TextView android:id="@+id/name" style="@style/ItemTitle" />
+    <TextView android:id="@+id/email" style="@style/Body" />
+    <TextView android:id="@+id/role" style="@style/Body" />
+    <TextView android:id="@+id/active" style="@style/Label" />
+    <TextView android:id="@+id/temporary" style="@style/Label" android:text="@string/employee_temp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/edit" style="@style/FlatButton" android:layout_width="wrap_content"
+            android:textSize="14sp" android:text="@string/edit" />
+        <Button android:id="@+id/resetPassword" style="@style/FlatButton" android:layout_width="0dp"
+            android:layout_weight="1" android:textSize="14sp" android:text="@string/reset_password" />
+    </LinearLayout>
+</LinearLayout>

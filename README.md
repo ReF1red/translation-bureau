@@ -27,3 +27,11 @@
 5. Запустить `bureau.fx.FxMain` или выполнить `mvn javafx:run`. Для консольной версии запустить `bureau.Main`.
 
 Сервер КР №3 запускается отдельно через Docker Compose. [Запуск и вход](backend/README.md).
+
+## Android
+
+1. Запустить сервер КР №3 и проверить [его состояние](http://localhost:8081/actuator/health).
+2. Открыть `android-client` в Android Studio. Для сборки нужны JDK 17 и Android SDK 36.
+3. Запустить `app` на эмуляторе и войти с учётной записью сервера.
+
+Адрес сервера для эмулятора — `http://10.0.2.2:8081/api/`. Сборка APK из папки `android-client` — `./gradlew assembleDebug`.

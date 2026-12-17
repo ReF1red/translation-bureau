@@ -1,0 +1,30 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout style="@style/Panel">
+        <LinearLayout android:id="@+id/details" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:hint="@string/employee_name">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/name"
+                    style="@style/Entry" android:inputType="textCapWords" android:maxLength="100" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:hint="@string/email">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/email"
+                    style="@style/Entry" android:inputType="textEmailAddress" android:maxLength="254" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/Label" android:labelFor="@id/role" android:text="@string/employee_role" />
+            <Spinner android:id="@+id/role" style="@style/Choice" android:layout_marginBottom="12dp" />
+            <CheckBox android:id="@+id/active" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/employee_enabled" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/target" style="@style/Body" android:layout_marginBottom="12dp" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/passwordField"
+            style="@style/Field.Password" android:hint="@string/temporary_password">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/password"
+                style="@style/PasswordInput" android:imeOptions="actionDone" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/error" style="@style/Body" android:textColor="#9A2424" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

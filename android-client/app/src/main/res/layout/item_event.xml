@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Item">
+    <TextView android:id="@+id/author" style="@style/Label" />
+    <TextView android:id="@+id/description" style="@style/Body" />
+    <TextView android:id="@+id/type" style="@style/Label" android:textColor="#624778" />
+</LinearLayout>

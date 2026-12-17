@@ -9,6 +9,7 @@ import android.view.inputmethod.InputMethodManager;
 import androidx.appcompat.app.AlertDialog;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -27,6 +28,7 @@ public class OrdersActivity extends BureauActivity {
     private String query = "";
     private int page;
     private int totalPages;
+    private final Map<String, String> selected = new LinkedHashMap<>();
 
     @Override
     protected void onCreate(Bundle state) {
@@ -35,19 +37,41 @@ public class OrdersActivity extends BureauActivity {
         binding = ActivityOrdersBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         binding.toolbar.setNavigationOnClickListener(v -> finish());
+        binding.toolbar.inflateMenu(R.menu.orders);
+        binding.toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() != R.id.csv || loading()) return false;
+            Bundle params = new Bundle();
+            parameters().forEach(params::putString);
+            startActivity(new Intent(this, CsvActivity.class).putExtra("filters", params));
+            return true;
+        });
         if (state != null) {
             page = state.getInt("page");
             query = state.getString("query", "");
             Bundle saved = state.getBundle("filters");
+            Bundle selection = state.getBundle("selected");
+            if (canEdit() && selection != null) {
+                for (String id : selection.keySet()) selected.put(id, selection.getString(id));
+            }
             if (saved != null) {
                 filters.clear();
                 for (String key : saved.keySet()) filters.put(key, saved.getString(key));
             }
         }
         adapter = new OrderAdapter(order -> startActivity(new Intent(this, OrderDetailActivity.class)
-                .putExtra("id", order.id)));
+                .putExtra("id", order.id)), canEdit() ? selected : null, this::showSelection);
+        binding.clearSelection.setOnClickListener(v -> adapter.clearSelection());
+        binding.bulk.setOnClickListener(v -> BulkDialog.show(this, selected, input ->
+                request(api.bulk(input), result -> {
+                    BulkDialog.report(this, selected, result);
+                    adapter.clearSelection();
+                    load();
+                })));
+        showSelection();
         binding.list.setAdapter(adapter);
-        binding.refresh.setOnRefreshListener(this::load);
+        binding.refresh.setOnRefreshListener(() -> {
+            if (!loading()) load();
+        });
         binding.search.setOnClickListener(v -> search());
         binding.query.setOnEditorActionListener((v, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
@@ -76,21 +100,34 @@ public class OrdersActivity extends BureauActivity {
         Bundle saved = new Bundle();
         filters.forEach(saved::putString);
         out.putBundle("filters", saved);
+        Bundle selection = new Bundle();
+        selected.forEach(selection::putString);
+        out.putBundle("selected", selection);
+    }
+
+    private void showSelection() {
+        binding.selection.setVisibility(selected.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.bulk.setText(getString(R.string.bulk_count, selected.size()));
     }
 
     private void search() {
+        adapter.clearSelection();
         getSystemService(InputMethodManager.class).hideSoftInputFromWindow(binding.query.getWindowToken(), 0);
         query = binding.query.getText().toString().trim();
         page = 0;
         load();
     }
 
-    private void load() {
+    private Map<String, String> parameters() {
         Map<String, String> params = new HashMap<>(filters);
         if (!query.isEmpty()) params.put("q", query);
+        return params;
+    }
+
+    private void load() {
         binding.message.setVisibility(View.GONE);
         binding.filters.setText(filters.equals(OrderFilters.defaults()) ? R.string.filters : R.string.filters_on);
-        request(api.orders(params, page, PAGE_SIZE), this::showOrders);
+        request(api.orders(parameters(), page, PAGE_SIZE), this::showOrders);
     }
 
     private void showOrders(TranslationOrder.Page result) {
@@ -136,6 +173,11 @@ public class OrdersActivity extends BureauActivity {
 
     @Override
     protected void busy(boolean loading) {
+        binding.bulk.setEnabled(!loading);
+        binding.clearSelection.setEnabled(!loading);
+        binding.search.setEnabled(!loading);
+        binding.query.setEnabled(!loading);
+        binding.create.setEnabled(!loading);
         binding.refresh.setRefreshing(loading);
         binding.previous.setEnabled(!loading && page > 0);
         binding.next.setEnabled(!loading && page + 1 < totalPages);

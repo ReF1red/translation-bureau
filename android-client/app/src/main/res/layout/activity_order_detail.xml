@@ -56,6 +56,12 @@
                 <Button android:id="@+id/archive" style="@style/Section.Active" android:text="@string/archive" />
 
                 <Button android:id="@+id/delete" style="@style/FlatButton" android:text="@string/remove" android:textColor="#9A2424" />
+
+                <TextView style="@style/ItemTitle" android:text="@string/notes" android:layout_marginTop="20dp" />
+                <Button android:id="@+id/addNote" style="@style/FlatButton" android:text="@string/add_note" />
+                <TextView android:id="@+id/emptyNotes" style="@style/Label" android:text="@string/empty_notes" />
+                <LinearLayout android:id="@+id/notes" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

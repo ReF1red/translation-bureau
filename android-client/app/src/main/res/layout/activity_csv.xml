@@ -1,0 +1,42 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    style="@style/Screen">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/csv_title"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/back" />
+
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:indeterminate="true" android:visibility="gone" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout style="@style/Panel">
+            <LinearLayout style="@style/Item">
+                <TextView style="@style/Body" android:text="@string/csv_export_detail" />
+                <Button android:id="@+id/exportCsv" style="@style/Section.Active"
+                    android:layout_marginTop="10dp" android:text="@string/csv_export" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/importPanel" style="@style/Item">
+                <TextView style="@style/ItemTitle" android:text="@string/csv_import" />
+                <TextView style="@style/Body" android:text="@string/csv_help" />
+                <TextView style="@style/Label" android:text="@string/csv_mode" android:layout_marginTop="14dp" />
+                <RadioGroup android:id="@+id/mode" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <RadioButton android:id="@+id/createOnly" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:checked="true" android:minHeight="48dp" android:text="@string/csv_new" />
+                    <RadioButton android:id="@+id/upsert" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="48dp" android:text="@string/csv_upsert" />
+                </RadioGroup>
+                <Button android:id="@+id/pick" style="@style/PrimaryButton" android:text="@string/csv_pick" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/message" style="@style/Body" android:accessibilityLiveRegion="polite" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

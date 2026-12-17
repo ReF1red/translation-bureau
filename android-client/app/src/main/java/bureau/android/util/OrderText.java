@@ -1,8 +1,10 @@
 package bureau.android.util;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 import java.util.ArrayList;
@@ -20,6 +22,11 @@ public final class OrderText {
 
     public static String time(String iso) {
         return LocalDateTime.parse(iso).format(DateTimeFormatter.ofPattern("dd.MM.uuuu HH:mm"));
+    }
+
+    public static String localTime(String instant) {
+        return Instant.parse(instant).atZone(ZoneId.systemDefault())
+                .format(DateTimeFormatter.ofPattern("dd.MM.uuuu HH:mm"));
     }
 
     public static String price(BigDecimal value) {

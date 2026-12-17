@@ -28,7 +28,7 @@
 
     <Button
         android:id="@+id/analytics"
-        style="@style/Section"
+        style="@style/Section.Active"
         android:text="@string/analytics" />
 
     <Button
@@ -43,12 +43,12 @@
 
     <Button
         android:id="@+id/staff"
-        style="@style/Section"
+        style="@style/Section.Active"
         android:text="@string/staff" />
 
     <Button
         android:id="@+id/audit"
-        style="@style/Section"
+        style="@style/Section.Active"
         android:text="@string/audit" />
 
     <Button

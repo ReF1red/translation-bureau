@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Item">
+    <TextView android:id="@+id/pinned" style="@style/Label" android:text="@string/pinned"
+        android:textColor="#624778" android:textStyle="bold" />
+    <TextView android:id="@+id/author" style="@style/Label" />
+    <TextView android:id="@+id/body" style="@style/Body" android:textIsSelectable="true" />
+    <TextView android:id="@+id/edited" style="@style/Label" />
+    <LinearLayout android:id="@+id/buttons" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/editNote" style="@style/FlatButton" android:layout_width="0dp"
+            android:layout_weight="1" android:textSize="14sp" android:text="@string/edit" />
+        <Button android:id="@+id/removeNote" style="@style/FlatButton" android:layout_width="0dp"
+            android:layout_weight="1" android:textSize="14sp" android:textColor="#9A2424" android:text="@string/delete_note" />
+    </LinearLayout>
+</LinearLayout>

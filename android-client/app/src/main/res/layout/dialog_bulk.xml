@@ -1,0 +1,14 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout style="@style/Panel">
+        <TextView android:id="@+id/numbers" style="@style/Body" android:maxLines="3" android:ellipsize="end" />
+        <TextView style="@style/Label" android:labelFor="@id/action" android:text="@string/bulk_action" />
+        <Spinner android:id="@+id/action" style="@style/Choice" />
+        <Spinner android:id="@+id/status" style="@style/Choice" android:contentDescription="@string/status" android:visibility="gone" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tagField" style="@style/Field"
+            android:hint="@string/tag" android:visibility="gone">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/tag"
+                style="@style/Entry" android:inputType="text" android:maxLength="64" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

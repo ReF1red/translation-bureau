@@ -1,0 +1,45 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    style="@style/Screen">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/staff"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/back" />
+
+    <Button android:id="@+id/create" style="@style/PrimaryButton" android:layout_marginHorizontal="16dp"
+        android:text="@string/new_employee" android:visibility="gone" />
+
+    <LinearLayout android:id="@+id/searchBar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone"
+        android:paddingHorizontal="16dp" android:gravity="center_vertical">
+        <EditText android:id="@+id/query" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:hint="@string/audit_search" android:importantForAutofill="no"
+            android:minHeight="48dp" android:imeOptions="actionSearch" android:textSize="15sp" android:inputType="text" />
+        <Button android:id="@+id/search" style="@style/Action" android:text="@string/find" />
+    </LinearLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/refresh"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.core.widget.NestedScrollView android:id="@+id/scroll"
+            android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout style="@style/Panel">
+                <TextView android:id="@+id/message" style="@style/Body" android:visibility="gone" />
+                <LinearLayout android:id="@+id/list" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <Button android:id="@+id/previous" style="@style/FlatButton" android:text="@string/prev" android:layout_width="wrap_content" />
+        <TextView android:id="@+id/page" style="@style/Label" android:layout_width="0dp" android:layout_weight="1"
+            android:gravity="center" android:layout_marginTop="0dp" />
+        <Button android:id="@+id/next" style="@style/FlatButton" android:text="@string/next" android:layout_width="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

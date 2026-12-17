@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import bureau.android.R;
@@ -19,9 +20,20 @@ import bureau.android.util.OrderText;
 public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.Holder> {
     private final List<TranslationOrder> items = new ArrayList<>();
     private final Consumer<TranslationOrder> open;
+    private final Map<String, String> selected;
+    private final Runnable changed;
 
-    public OrderAdapter(Consumer<TranslationOrder> open) {
+    public OrderAdapter(Consumer<TranslationOrder> open, Map<String, String> selected, Runnable changed) {
         this.open = open;
+        this.selected = selected;
+        this.changed = changed;
+    }
+
+    public void clearSelection() {
+        if (selected == null) return;
+        selected.clear();
+        notifyItemRangeChanged(0, items.size());
+        changed.run();
     }
 
     public void submit(List<TranslationOrder> data) {
@@ -60,7 +72,24 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.Holder> {
         row.languages.setText(context.getString(R.string.language_pair, item.sourceLanguage, item.targetLanguage));
         row.deadline.setText(context.getString(R.string.deadline_status, OrderText.date(item.deadline), item.deadlineState));
         row.total.setText(context.getString(R.string.order_total, item.wordCount, OrderText.price(item.price)));
-        if (open != null) row.getRoot().setOnClickListener(v -> open.accept(item));
+        row.getRoot().setOnClickListener(v -> open.accept(item));
+        if (selected != null) {
+            row.select.setVisibility(View.VISIBLE);
+            row.select.setContentDescription(context.getString(R.string.select_order, item.orderNumber));
+            row.select.setChecked(selected.containsKey(item.id));
+            row.select.setOnClickListener(v -> {
+                if (!row.select.isChecked()) {
+                    selected.remove(item.id);
+                } else if (selected.size() < 200) {
+                    selected.put(item.id, item.orderNumber);
+                } else {
+                    row.select.setChecked(false);
+                    android.widget.Toast.makeText(context, "Можно выбрать до 200 заказов.",
+                            android.widget.Toast.LENGTH_SHORT).show();
+                }
+                changed.run();
+            });
+        }
     }
 
     @Override

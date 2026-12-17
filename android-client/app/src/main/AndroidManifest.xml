@@ -10,6 +10,10 @@
         android:label="@string/app_name"
         android:theme="@style/Theme.Bureau"
         android:usesCleartextTraffic="false">
+        <activity android:name=".ui.AnalyticsActivity" android:exported="false" />
+        <activity android:name=".ui.CsvActivity" android:exported="false" />
+        <activity android:name=".ui.StaffActivity" android:exported="false" />
+        <activity android:name=".ui.AuditActivity" android:exported="false" />
         <activity android:name=".ui.OrdersActivity" android:exported="false" />
         <activity android:name=".ui.OrderDetailActivity" android:exported="false" />
         <activity android:name=".ui.OrderEditActivity" android:exported="false" />

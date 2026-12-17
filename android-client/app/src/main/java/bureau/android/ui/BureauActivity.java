@@ -44,6 +44,10 @@ public abstract class BureauActivity extends AppCompatActivity {
         return false;
     }
 
+    protected Auth.Profile currentUser() {
+        return client.session.user();
+    }
+
     protected boolean admin() {
         Auth.Profile user = client.session.user();
         return user != null && user.role == Auth.Role.ADMIN;
@@ -82,7 +86,10 @@ public abstract class BureauActivity extends AppCompatActivity {
 
             @Override
             public void onResponse(Call<T> call, Response<T> response) {
-                if (!complete()) return;
+                if (!complete()) {
+                    if (response.body() instanceof okhttp3.ResponseBody body) body.close();
+                    return;
+                }
                 if (response.isSuccessful()) {
                     success.accept(response.body());
                 } else {
