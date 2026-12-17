@@ -1,0 +1,10 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Item">
+
+    <TextView android:id="@+id/name" style="@style/ItemTitle" />
+
+    <TextView android:id="@+id/email" style="@style/Body" />
+
+    <TextView android:id="@+id/phone" style="@style/Body" />
+
+    <TextView android:id="@+id/active" style="@style/Label" />
+</LinearLayout>

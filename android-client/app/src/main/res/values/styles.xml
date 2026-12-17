@@ -67,4 +67,67 @@
         <item name="android:textColor">#68646E</item>
         <item name="backgroundTint">#FFFFFF</item>
     </style>
+    <style name="Section.Active">
+        <item name="android:enabled">true</item>
+        <item name="android:textColor">#412E56</item>
+        <item name="strokeColor">#927DA8</item>
+    </style>
+
+    <style name="Screen">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:fitsSystemWindows">true</item>
+    </style>
+
+    <style name="Action" parent="PrimaryButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Label" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textColor">#68646E</item>
+    </style>
+
+    <style name="Body" parent="Label">
+        <item name="android:textColor">#27242E</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="ItemTitle" parent="Body">
+        <item name="android:textColor">#412E56</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Panel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="Item" parent="Panel">
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:background">@drawable/panel</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Choice" parent="Widget.AppCompat.Spinner.Underlined">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Entry" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:inputType">textCapSentences</item>
+        <item name="android:imeOptions">actionNext</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
 </resources>

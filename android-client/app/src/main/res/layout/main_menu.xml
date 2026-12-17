@@ -33,12 +33,12 @@
 
     <Button
         android:id="@+id/orders"
-        style="@style/Section"
+        style="@style/Section.Active"
         android:text="@string/orders" />
 
     <Button
         android:id="@+id/clients"
-        style="@style/Section"
+        style="@style/Section.Active"
         android:text="@string/clients" />
 
     <Button

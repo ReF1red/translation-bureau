@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Item">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+
+        <TextView android:id="@+id/number" style="@style/Label" android:layout_width="0dp" android:layout_weight="1" />
+
+        <TextView android:id="@+id/status" style="@style/Label" android:layout_width="wrap_content" android:textColor="#624778" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/title" style="@style/ItemTitle" />
+
+    <TextView android:id="@+id/client" style="@style/Body" />
+
+    <TextView android:id="@+id/languages" style="@style/Label" />
+
+    <TextView android:id="@+id/deadline" style="@style/Label" />
+
+    <TextView android:id="@+id/total" style="@style/Body" />
+
+    <TextView android:id="@+id/urgent" style="@style/Label" android:text="@string/urgent" android:textColor="#A34025" />
+</LinearLayout>

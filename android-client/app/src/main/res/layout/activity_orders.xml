@@ -1,0 +1,66 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    style="@style/Screen">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/orders"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/back" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+
+        <EditText
+            android:id="@+id/query"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/search_orders"
+            android:importantForAutofill="no"
+            android:minHeight="48dp"
+            android:imeOptions="actionSearch"
+            android:textSize="15sp"
+            android:inputType="text" />
+
+        <Button android:id="@+id/search" style="@style/Action" android:text="@string/find" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+
+        <Button android:id="@+id/filters" style="@style/FlatButton" android:text="@string/filters" android:layout_width="0dp" android:layout_weight="1" android:textSize="14sp" />
+
+        <Button android:id="@+id/create" style="@style/Action" android:text="@string/create_order" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/message" style="@style/Body" android:paddingHorizontal="16dp" android:visibility="gone" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:clipToPadding="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+
+        <Button android:id="@+id/previous" style="@style/FlatButton" android:text="@string/prev" android:layout_width="wrap_content" />
+
+        <TextView android:id="@+id/page" style="@style/Label" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:layout_marginTop="0dp" />
+
+        <Button android:id="@+id/next" style="@style/FlatButton" android:text="@string/next" android:layout_width="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

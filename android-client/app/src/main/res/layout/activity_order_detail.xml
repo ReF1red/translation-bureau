@@ -1,0 +1,62 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    style="@style/Screen">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/order_info"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/back" />
+
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:indeterminate="true" android:visibility="gone" />
+
+    <Button android:id="@+id/retry" style="@style/FlatButton" android:text="@string/try_again" android:visibility="gone" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <LinearLayout style="@style/Panel">
+
+            <LinearLayout android:id="@+id/content" style="@style/Panel"
+                android:padding="0dp" android:visibility="gone">
+
+                <TextView android:id="@+id/title" style="@style/ItemTitle" android:textSize="22sp" />
+
+                <TextView android:id="@+id/status" style="@style/Body" />
+
+                <TextView android:id="@+id/urgent" style="@style/Body" />
+
+                <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/languages" />
+                <TextView android:id="@+id/languages" style="@style/Body" />
+
+                <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/client" />
+                <TextView android:id="@+id/clientName" style="@style/Body" />
+
+                <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/description" />
+                <TextView android:id="@+id/description" style="@style/Body" />
+
+                <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/volume_price" />
+                <TextView android:id="@+id/total" style="@style/Body" />
+
+                <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/deadline_info" />
+                <TextView android:id="@+id/deadline" style="@style/Body" />
+
+                <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/tag_list" />
+                <TextView android:id="@+id/tags" style="@style/Body" />
+
+                <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/created" />
+                <TextView android:id="@+id/created" style="@style/Body" />
+
+                <Button android:id="@+id/edit" style="@style/PrimaryButton" android:text="@string/edit" android:layout_marginTop="20dp" />
+
+                <Button android:id="@+id/archive" style="@style/Section.Active" android:text="@string/archive" />
+
+                <Button android:id="@+id/delete" style="@style/FlatButton" android:text="@string/remove" android:textColor="#9A2424" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

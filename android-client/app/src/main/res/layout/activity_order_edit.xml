@@ -1,0 +1,137 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    style="@style/Screen">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/create_order"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/back" />
+
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:indeterminate="true" android:visibility="gone" />
+
+    <Button android:id="@+id/retry" style="@style/FlatButton" android:text="@string/try_again" android:visibility="gone" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <LinearLayout style="@style/Panel">
+
+            <LinearLayout android:id="@+id/content" style="@style/Panel"
+                android:padding="0dp" android:visibility="gone">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/order_number">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/number"
+                        style="@style/Entry"
+                        android:maxLength="40"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/title">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/title"
+                        style="@style/Entry"
+                        android:maxLength="200"
+                        android:inputType="textCapSentences" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView style="@style/Label" android:labelFor="@id/client" android:text="@string/client" />
+                <Spinner android:id="@+id/client" style="@style/Choice" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/description">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/description"
+                        style="@style/Entry"
+                        android:inputType="textCapSentences|textMultiLine" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/source_language">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/source"
+                        style="@style/Entry"
+                        android:maxLength="50"
+                        android:inputType="textCapWords" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/target_language">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/target"
+                        style="@style/Entry"
+                        android:maxLength="50"
+                        android:inputType="textCapWords" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/word_count">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/words"
+                        style="@style/Entry"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/price">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/price"
+                        style="@style/Entry"
+                        android:digits="0123456789.,"
+                        android:inputType="numberDecimal" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/deadline"
+                    app:endIconMode="custom"
+                    app:endIconDrawable="@android:drawable/ic_menu_my_calendar"
+                    app:endIconContentDescription="@string/calendar"
+                    android:id="@+id/dateField">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/deadline"
+                        style="@style/Entry"
+                        android:maxLength="10"
+                        android:inputType="date" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView style="@style/Label" android:labelFor="@id/status" android:text="@string/status" />
+                <Spinner android:id="@+id/status" style="@style/Choice" />
+
+                <CheckBox
+                    android:id="@+id/urgent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/urgent" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Field"
+                    android:hint="@string/tags">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tags"
+                        style="@style/Entry"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Button android:id="@+id/save" style="@style/PrimaryButton" android:text="@string/save" />
+
+                <Button android:id="@+id/cancel" style="@style/FlatButton" android:text="@string/cancel" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

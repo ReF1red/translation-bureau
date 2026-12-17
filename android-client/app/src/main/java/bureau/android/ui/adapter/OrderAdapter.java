@@ -1,0 +1,68 @@
+package bureau.android.ui.adapter;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+import bureau.android.R;
+import bureau.android.databinding.ItemOrderBinding;
+import bureau.android.model.TranslationOrder;
+import bureau.android.util.OrderText;
+
+public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.Holder> {
+    private final List<TranslationOrder> items = new ArrayList<>();
+    private final Consumer<TranslationOrder> open;
+
+    public OrderAdapter(Consumer<TranslationOrder> open) {
+        this.open = open;
+    }
+
+    public void submit(List<TranslationOrder> data) {
+        int count = items.size();
+        items.clear();
+        notifyItemRangeRemoved(0, count);
+        items.addAll(data);
+        notifyItemRangeInserted(0, items.size());
+    }
+
+    static class Holder extends RecyclerView.ViewHolder {
+        final ItemOrderBinding row;
+
+        Holder(ItemOrderBinding row) {
+            super(row.getRoot());
+            this.row = row;
+        }
+    }
+
+    @NonNull
+    @Override
+    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int type) {
+        return new Holder(ItemOrderBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull Holder holder, int position) {
+        TranslationOrder item = items.get(position);
+        ItemOrderBinding row = holder.row;
+        row.number.setText(item.orderNumber);
+        var context = row.getRoot().getContext();
+        row.status.setText(item.archived ? context.getString(R.string.archived) : item.status.toString());
+        row.urgent.setVisibility(item.urgent ? View.VISIBLE : View.GONE);
+        row.title.setText(item.title);
+        row.client.setText(item.clientName);
+        row.languages.setText(context.getString(R.string.language_pair, item.sourceLanguage, item.targetLanguage));
+        row.deadline.setText(context.getString(R.string.deadline_status, OrderText.date(item.deadline), item.deadlineState));
+        row.total.setText(context.getString(R.string.order_total, item.wordCount, OrderText.price(item.price)));
+        if (open != null) row.getRoot().setOnClickListener(v -> open.accept(item));
+    }
+
+    @Override
+    public int getItemCount() { return items.size(); }
+}

@@ -1,0 +1,48 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+
+    <LinearLayout style="@style/Panel">
+
+        <TextView style="@style/Label" android:labelFor="@id/archived" android:text="@string/archive_filter" />
+        <Spinner android:id="@+id/archived" style="@style/Choice" />
+
+        <TextView style="@style/Label" android:labelFor="@id/client" android:text="@string/client" />
+        <Spinner android:id="@+id/client" style="@style/Choice" />
+
+        <TextView style="@style/Label" android:labelFor="@id/status" android:text="@string/status" />
+        <Spinner android:id="@+id/status" style="@style/Choice" />
+
+        <TextView style="@style/Label" android:labelFor="@id/urgent" android:text="@string/urgency" />
+        <Spinner android:id="@+id/urgent" style="@style/Choice" />
+
+        <TextView style="@style/Label" android:labelFor="@id/deadlineState" android:text="@string/deadline_state" />
+        <Spinner android:id="@+id/deadlineState" style="@style/Choice" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Field"
+            android:hint="@string/tag">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/tag"
+                style="@style/Entry"
+                android:maxLength="64"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView style="@style/Label" android:labelFor="@id/wordsOp" android:text="@string/comparison" />
+        <Spinner android:id="@+id/wordsOp" style="@style/Choice" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Field"
+            android:hint="@string/word_count">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/words"
+                style="@style/Entry"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView style="@style/Label" android:labelFor="@id/sort" android:text="@string/sort_by" />
+        <Spinner android:id="@+id/sort" style="@style/Choice" />
+
+        <TextView style="@style/Label" android:labelFor="@id/direction" android:text="@string/direction" />
+        <Spinner android:id="@+id/direction" style="@style/Choice" />
+    </LinearLayout>
+</ScrollView>

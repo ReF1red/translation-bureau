@@ -1,5 +1,6 @@
 package bureau.android.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -36,6 +37,8 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, back);
 
         binding.login.signIn.setOnClickListener(v -> login());
+        binding.menu.orders.setOnClickListener(v -> startActivity(new Intent(this, OrdersActivity.class)));
+        binding.menu.clients.setOnClickListener(v -> startActivity(new Intent(this, ClientsActivity.class)));
         binding.menu.change.setOnClickListener(v -> model.openPasswordForm());
         binding.menu.logout.setOnClickListener(v -> model.logout());
         binding.passwordForm.submit.setOnClickListener(v -> changePassword());
@@ -48,6 +51,12 @@ public class MainActivity extends AppCompatActivity {
             binding.message.setText(text);
             binding.message.setVisibility(text == null ? View.GONE : View.VISIBLE);
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (model.screen.getValue() == AuthViewModel.Screen.MENU) showMenu(model.user());
     }
 
     private void submitOnDone(EditText input, Runnable action) {
@@ -114,6 +123,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showMenu(Auth.Profile user) {
+        if (user == null) {
+            model.screen.setValue(AuthViewModel.Screen.LOGIN);
+            return;
+        }
         binding.menu.name.setText(user.displayName);
         binding.menu.profileEmail.setText(user.email);
         binding.menu.role.setText(switch (user.role) {
