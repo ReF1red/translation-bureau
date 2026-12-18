@@ -50,6 +50,7 @@ public class ClientFormController {
             if (id == 0) {
                 return clientService.create(client);
             }
+            client.setActive(original.isActive());
             clientService.update(client);
             return client;
         }, saved -> {

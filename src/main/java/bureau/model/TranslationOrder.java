@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 
 public class TranslationOrder {
     private long id;
+    private String orderNumber;
+    private long version;
     private long clientId;
     private String title;
     private String description;
@@ -40,6 +42,22 @@ public class TranslationOrder {
 
     public void setId(long id) {
         this.id = id;
+    }
+
+    public String getOrderNumber() {
+        return orderNumber;
+    }
+
+    public void setOrderNumber(String orderNumber) {
+        this.orderNumber = orderNumber;
+    }
+
+    public long getVersion() {
+        return version;
+    }
+
+    public void setVersion(long version) {
+        this.version = version;
     }
 
     public long getClientId() {

@@ -40,7 +40,7 @@ public class JdbcClientRepository implements ClientRepository {
 
     @Override
     public List<Client> findAll() {
-        String sql = "SELECT id, name, email, phone FROM clients ORDER BY id";
+        String sql = "SELECT id, name, email, phone, active FROM clients ORDER BY id";
         List<Client> clients = new ArrayList<>();
         try (Connection connection = databaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
@@ -56,7 +56,7 @@ public class JdbcClientRepository implements ClientRepository {
 
     @Override
     public Client findById(long id) {
-        String sql = "SELECT id, name, email, phone FROM clients WHERE id = ?";
+        String sql = "SELECT id, name, email, phone, active FROM clients WHERE id = ?";
         try (Connection connection = databaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, id);
@@ -125,8 +125,10 @@ public class JdbcClientRepository implements ClientRepository {
     }
 
     private Client readClient(ResultSet result) throws SQLException {
-        return new Client(result.getLong("id"), result.getString("name"),
+        Client client = new Client(result.getLong("id"), result.getString("name"),
                 result.getString("email"), result.getString("phone"));
+        client.setActive(result.getBoolean("active"));
+        return client;
     }
 
     private DatabaseException databaseError(SQLException e) {

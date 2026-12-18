@@ -25,7 +25,7 @@ public class JdbcTranslationOrderRepository implements TranslationOrderRepositor
     public TranslationOrder create(TranslationOrder order) {
         String sql = "INSERT INTO translation_orders (client_id, title, description, source_language, "
                 + "target_language, word_count, price, status, deadline, created_at) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id";
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, order_number, version";
         try (Connection connection = databaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             fillStatement(statement, order);
@@ -35,6 +35,8 @@ public class JdbcTranslationOrderRepository implements TranslationOrderRepositor
                     throw new SQLException("Не получен ID заказа.");
                 }
                 order.setId(result.getLong("id"));
+                order.setOrderNumber(result.getString("order_number"));
+                order.setVersion(result.getLong("version"));
                 return order;
             }
         } catch (SQLException e) {
@@ -44,7 +46,7 @@ public class JdbcTranslationOrderRepository implements TranslationOrderRepositor
 
     @Override
     public List<TranslationOrder> findAll() {
-        String sql = "SELECT * FROM translation_orders ORDER BY id";
+        String sql = "SELECT * FROM translation_orders WHERE NOT archived ORDER BY id";
         List<TranslationOrder> orders = new ArrayList<>();
         try (Connection connection = databaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
@@ -60,7 +62,7 @@ public class JdbcTranslationOrderRepository implements TranslationOrderRepositor
 
     @Override
     public TranslationOrder findById(long id) {
-        String sql = "SELECT * FROM translation_orders WHERE id = ?";
+        String sql = "SELECT * FROM translation_orders WHERE id = ? AND NOT archived";
         try (Connection connection = databaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, id);
@@ -76,23 +78,31 @@ public class JdbcTranslationOrderRepository implements TranslationOrderRepositor
     public boolean update(TranslationOrder order) {
         String sql = "UPDATE translation_orders SET client_id = ?, title = ?, description = ?, "
                 + "source_language = ?, target_language = ?, word_count = ?, price = ?, "
-                + "status = ?, deadline = ? WHERE id = ?";
+                + "status = ?, deadline = ?, updated_at = CURRENT_TIMESTAMP, version = version + 1 "
+                + "WHERE id = ? AND version = ? AND NOT archived";
         try (Connection connection = databaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             fillStatement(statement, order);
             statement.setLong(10, order.getId());
-            return statement.executeUpdate() == 1;
+            statement.setLong(11, order.getVersion());
+            if (statement.executeUpdate() == 0) {
+                return false;
+            }
+            order.setVersion(order.getVersion() + 1);
+            return true;
         } catch (SQLException e) {
             throw databaseError(e);
         }
     }
 
     @Override
-    public boolean delete(long id) {
-        String sql = "DELETE FROM translation_orders WHERE id = ?";
+    public boolean archive(long id, long version) {
+        String sql = "UPDATE translation_orders SET archived = true, updated_at = CURRENT_TIMESTAMP, "
+                + "version = version + 1 WHERE id = ? AND version = ? AND NOT archived";
         try (Connection connection = databaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, id);
+            statement.setLong(2, version);
             return statement.executeUpdate() == 1;
         } catch (SQLException e) {
             throw databaseError(e);
@@ -112,13 +122,16 @@ public class JdbcTranslationOrderRepository implements TranslationOrderRepositor
     }
 
     private TranslationOrder readOrder(ResultSet result) throws SQLException {
-        return new TranslationOrder(result.getLong("id"), result.getLong("client_id"),
+        TranslationOrder order = new TranslationOrder(result.getLong("id"), result.getLong("client_id"),
                 result.getString("title"), result.getString("description"),
                 result.getString("source_language"), result.getString("target_language"),
                 result.getInt("word_count"), result.getBigDecimal("price"),
                 OrderStatus.valueOf(result.getString("status")),
                 result.getTimestamp("created_at").toLocalDateTime(),
                 result.getDate("deadline").toLocalDate());
+        order.setOrderNumber(result.getString("order_number"));
+        order.setVersion(result.getLong("version"));
+        return order;
     }
 
     private DatabaseException databaseError(SQLException e) {

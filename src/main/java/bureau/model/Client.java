@@ -5,6 +5,7 @@ public class Client {
     private String name;
     private String email;
     private String phone;
+    private boolean active = true;
 
     public Client(long id, String name, String email, String phone) {
         this.id = id;
@@ -35,6 +36,14 @@ public class Client {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public String getPhone() {

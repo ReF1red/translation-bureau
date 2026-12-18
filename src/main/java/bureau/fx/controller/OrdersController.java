@@ -54,6 +54,7 @@ public class OrdersController {
     private boolean updatingFilters = true;
 
     @FXML private TableView<TranslationOrder> ordersTable;
+    @FXML private TableColumn<TranslationOrder, String> numberColumn;
     @FXML private TableColumn<TranslationOrder, String> titleColumn;
     @FXML private TableColumn<TranslationOrder, String> clientColumn;
     @FXML private TableColumn<TranslationOrder, String> sourceLanguageColumn;
@@ -72,7 +73,7 @@ public class OrdersController {
     @FXML private Button addButton;
     @FXML private Button editButton;
     @FXML private Button statusButton;
-    @FXML private Button deleteButton;
+    @FXML private Button archiveButton;
     @FXML private Button refreshButton;
     @FXML private Button exportButton;
     @FXML private Label messageLabel;
@@ -86,6 +87,7 @@ public class OrdersController {
 
     @FXML
     private void initialize() {
+        numberColumn.setCellValueFactory(new PropertyValueFactory<>("orderNumber"));
         titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
         clientColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
                 clientNames.getOrDefault(cell.getValue().getClientId(), "Клиент не найден")));
@@ -145,7 +147,7 @@ public class OrdersController {
         }, ordersTable.getSelectionModel().selectedItemProperty(), refreshButton.disableProperty()));
         editButton.setTooltip(new Tooltip("Завершённые и отменённые заказы нельзя изменять."));
         statusButton.disableProperty().bind(editButton.disableProperty());
-        deleteButton.disableProperty().bind(ordersTable.getSelectionModel().selectedItemProperty().isNull()
+        archiveButton.disableProperty().bind(ordersTable.getSelectionModel().selectedItemProperty().isNull()
                 .or(refreshButton.disableProperty()));
         ordersTable.disableProperty().bind(refreshButton.disableProperty());
         filtersBox.disableProperty().bind(refreshButton.disableProperty());
@@ -340,23 +342,23 @@ public class OrdersController {
         OrderStatus status = allowed.stream().filter(value -> value.getTitle().equals(result.get()))
                 .findFirst().orElseThrow();
         FxTasks.run(refreshButton, messageLabel, "Изменение статуса…",
-                () -> orderService.changeStatus(selected.getId(), status), this::orderSaved);
+                () -> orderService.changeStatus(selected, status), this::orderSaved);
     }
 
     @FXML
-    private void delete() {
+    private void archive() {
         TranslationOrder selected = ordersTable.getSelectionModel().getSelectedItem();
-        if (selected == null || !FxDialogs.confirmDelete(ordersTable.getScene().getWindow(),
-                "Удалить заказ «" + selected.getTitle() + "»?")) {
+        if (selected == null || !FxDialogs.confirmArchive(ordersTable.getScene().getWindow(),
+                "Переместить в архив заказ «" + selected.getTitle() + "»?")) {
             return;
         }
-        FxTasks.run(refreshButton, messageLabel, "Удаление заказа…", () -> {
-            orderService.delete(selected.getId());
+        FxTasks.run(refreshButton, messageLabel, "Перемещение в архив…", () -> {
+            orderService.archive(selected);
             return selected.getId();
         }, id -> {
             allOrders.removeIf(order -> order.getId() == id);
             applyFilters();
-            messageLabel.setText("Заказ удалён. Показано заказов: " + orders.size() + " из " + allOrders.size());
+            messageLabel.setText("Заказ в архиве. Показано заказов: " + orders.size() + " из " + allOrders.size());
         });
     }
 

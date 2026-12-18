@@ -20,14 +20,14 @@
         <Button fx:id="addButton" text="Добавить" onAction="#add"/>
         <Button fx:id="editButton" text="Изменить" onAction="#edit"/>
         <Button fx:id="statusButton" text="Статус" onAction="#changeStatus"/>
-        <Button fx:id="deleteButton" text="Удалить" onAction="#delete"/>
+        <Button fx:id="archiveButton" text="В архив" onAction="#archive"/>
         <Button fx:id="refreshButton" text="Обновить" onAction="#refresh"/>
     </HBox>
     <VBox fx:id="filtersBox" spacing="12">
         <VBox spacing="6">
-            <Label text="Поиск по названию и описанию"/>
+            <Label text="Поиск по номеру, названию и описанию"/>
             <HBox spacing="12">
-                <TextField fx:id="searchField" promptText="Введите часть названия или описания"
+                <TextField fx:id="searchField" promptText="Номер заказа, название или описание"
                            HBox.hgrow="ALWAYS"/>
                 <Button fx:id="resetButton" text="Сбросить" onAction="#resetFilters"/>
             </HBox>
@@ -49,6 +49,7 @@
     </VBox>
     <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
         <columns>
+            <TableColumn fx:id="numberColumn" text="Номер" prefWidth="100"/>
             <TableColumn fx:id="titleColumn" text="Название" prefWidth="230" minWidth="150"/>
             <TableColumn fx:id="clientColumn" text="Клиент" prefWidth="180" minWidth="130"/>
             <TableColumn fx:id="sourceLanguageColumn" text="Исходный язык" prefWidth="130"/>

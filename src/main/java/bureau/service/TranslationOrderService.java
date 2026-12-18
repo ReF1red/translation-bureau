@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class TranslationOrderService {
+    private static final String STALE_ORDER = "Заказ уже изменён. Обновите список и повторите действие.";
     private final TranslationOrderRepository orderRepository;
     private final ClientService clientService;
 
@@ -31,7 +32,7 @@ public class TranslationOrderService {
         }
         order.setId(0);
         order.setCreatedAt(LocalDateTime.now());
-        validate(order);
+        validate(order, null);
         return orderRepository.create(order);
     }
 
@@ -43,6 +44,13 @@ public class TranslationOrderService {
         String query = prepareSearchText(text);
         return orderRepository.findAll().stream()
                 .filter(order -> order.getTitle().toLowerCase(Locale.ROOT).contains(query))
+                .toList();
+    }
+
+    public List<TranslationOrder> searchByNumber(String text) {
+        String query = prepareSearchText(text);
+        return orderRepository.findAll().stream()
+                .filter(order -> order.getOrderNumber().equalsIgnoreCase(query))
                 .toList();
     }
 
@@ -68,7 +76,8 @@ public class TranslationOrderService {
                                                  OrderStatus status, Long clientId) {
         String query = text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
         return orders.stream()
-                .filter(order -> query.isEmpty() || order.getTitle().toLowerCase(Locale.ROOT).contains(query)
+                .filter(order -> query.isEmpty() || order.getOrderNumber().toLowerCase(Locale.ROOT).contains(query)
+                        || order.getTitle().toLowerCase(Locale.ROOT).contains(query)
                         || (order.getDescription() != null
                         && order.getDescription().toLowerCase(Locale.ROOT).contains(query)))
                 .filter(order -> status == null || order.getStatus() == status)
@@ -119,23 +128,30 @@ public class TranslationOrderService {
             throw new BusinessException("Данные заказа не указаны.");
         }
         TranslationOrder previous = getById(order.getId());
+        if (order.getVersion() != previous.getVersion()) {
+            throw new BusinessException(STALE_ORDER);
+        }
         if (previous.getStatus() == OrderStatus.COMPLETED || previous.getStatus() == OrderStatus.CANCELLED) {
             throw new BusinessException("Завершённый или отменённый заказ нельзя изменять.");
         }
 
+        order.setOrderNumber(previous.getOrderNumber());
         order.setCreatedAt(previous.getCreatedAt());
-        validate(order);
+        validate(order, previous);
         if (!order.getDeadline().equals(previous.getDeadline()) && order.getDeadline().isBefore(LocalDate.now())) {
             throw new BusinessException("Новый срок не может быть раньше сегодняшнего дня.");
         }
         validateTransition(previous.getStatus(), order.getStatus());
         if (!orderRepository.update(order)) {
-            throw new EntityNotFoundException("Заказ с ID " + order.getId() + " не найден.");
+            throw new BusinessException(STALE_ORDER);
         }
     }
 
-    public TranslationOrder changeStatus(long id, OrderStatus status) {
-        TranslationOrder order = getById(id);
+    public TranslationOrder changeStatus(TranslationOrder selected, OrderStatus status) {
+        TranslationOrder order = getById(selected.getId());
+        if (order.getVersion() != selected.getVersion()) {
+            throw new BusinessException(STALE_ORDER);
+        }
         order.setStatus(status);
         update(order);
         return order;
@@ -152,14 +168,13 @@ public class TranslationOrderService {
         };
     }
 
-    public void delete(long id) {
-        getById(id);
-        if (!orderRepository.delete(id)) {
-            throw new EntityNotFoundException("Заказ с ID " + id + " не найден.");
+    public void archive(TranslationOrder order) {
+        if (!orderRepository.archive(order.getId(), order.getVersion())) {
+            throw new BusinessException(STALE_ORDER);
         }
     }
 
-    private void validate(TranslationOrder order) {
+    private void validate(TranslationOrder order, TranslationOrder previous) {
         order.setTitle(requiredText(order.getTitle(), "Название", 200));
         order.setSourceLanguage(requiredText(order.getSourceLanguage(), "Исходный язык", 50));
         order.setTargetLanguage(requiredText(order.getTargetLanguage(), "Язык перевода", 50));
@@ -188,7 +203,10 @@ public class TranslationOrderService {
         if (order.getStatus() == null) {
             throw new BusinessException("Статус заказа не указан.");
         }
-        clientService.getById(order.getClientId());
+        if (!clientService.getById(order.getClientId()).isActive()
+                && (previous == null || previous.getClientId() != order.getClientId())) {
+            throw new BusinessException("Нельзя назначить заказ отключённому клиенту.");
+        }
     }
 
     private void validateTransition(OrderStatus from, OrderStatus to) {

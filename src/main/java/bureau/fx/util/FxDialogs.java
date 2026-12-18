@@ -43,6 +43,10 @@ public class FxDialogs {
         return confirm(owner, "Подтверждение удаления", message, "Удалить");
     }
 
+    public static boolean confirmArchive(Window owner, String message) {
+        return confirm(owner, "Архив заказов", message, "В архив");
+    }
+
     public static boolean confirmReplace(Window owner, String fileName) {
         return confirm(owner, "Сохранение файла", "Файл «" + fileName + "» уже существует. Заменить его?", "Заменить");
     }

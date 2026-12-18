@@ -3,9 +3,9 @@ package bureau.util;
 import bureau.exception.DatabaseException;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -14,34 +14,35 @@ import java.util.Properties;
 public class DatabaseManager {
     public Connection getConnection() {
         Properties settings = new Properties();
-
-        try (InputStream input = getClass().getResourceAsStream("/database.properties")) {
-            if (input == null) {
-                throw new DatabaseException("Не найден файл database.properties. Скопируйте пример настроек и заполните его.");
-            }
-            settings.load(new InputStreamReader(input, StandardCharsets.UTF_8));
+        try (Reader input = Files.newBufferedReader(Path.of(".env"))) {
+            settings.load(input);
         } catch (IOException | IllegalArgumentException e) {
-            throw new DatabaseException("Не удалось прочитать настройки базы данных.", e);
+            throw new DatabaseException("Не удалось прочитать .env. Запустите приложение из папки с pom.xml.", e);
         }
 
-        String url = settings.getProperty("db.url");
-        String user = settings.getProperty("db.user");
-        String password = settings.getProperty("db.password");
-
-        if (url == null || url.isBlank() || user == null || user.isBlank() || password == null) {
-            throw new DatabaseException("В database.properties нужны db.url, db.user и db.password.");
+        String port = settings.getProperty("POSTGRES_PORT", "55433");
+        String database = settings.getProperty("POSTGRES_DB");
+        String user = settings.getProperty("POSTGRES_USER");
+        String password = settings.getProperty("POSTGRES_PASSWORD");
+        if (database == null || database.isBlank() || user == null || user.isBlank()
+                || password == null || password.isBlank() || !port.matches("[0-9]{1,5}")) {
+            throw new DatabaseException("Проверьте параметры POSTGRES_DB, POSTGRES_PORT, POSTGRES_USER и POSTGRES_PASSWORD в .env.");
         }
 
+        String url = "jdbc:postgresql://127.0.0.1:" + port + "/" + database;
         Properties connectionSettings = new Properties();
-        connectionSettings.setProperty("user", user.trim());
+        connectionSettings.setProperty("user", user);
         connectionSettings.setProperty("password", password);
         connectionSettings.setProperty("connectTimeout", "5");
         connectionSettings.setProperty("socketTimeout", "10");
 
         try {
-            return DriverManager.getConnection(url.trim(), connectionSettings);
+            return DriverManager.getConnection(url, connectionSettings);
         } catch (SQLException e) {
-            throw new DatabaseException("Не удалось подключиться к PostgreSQL. Проверьте запуск сервера, имя базы, пользователя и пароль.", e);
+            if ("28P01".equals(e.getSQLState())) {
+                throw new DatabaseException("PostgreSQL отклонил логин или пароль. Проверьте .env и порт " + port + ".", e);
+            }
+            throw new DatabaseException("Нет подключения к базе на порту " + port + ". Проверьте Docker Compose и .env.", e);
         }
     }
 }

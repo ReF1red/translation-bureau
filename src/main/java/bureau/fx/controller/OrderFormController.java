@@ -54,7 +54,9 @@ public class OrderFormController {
 
     @FXML
     private void initialize() {
-        clientBox.setItems(FXCollections.observableArrayList(clients));
+        clientBox.setItems(FXCollections.observableArrayList(clients.stream()
+                .filter(client -> client.isActive() || (original != null && client.getId() == original.getClientId()))
+                .toList()));
         clientBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(Client client) {
@@ -94,7 +96,7 @@ public class OrderFormController {
             deadlinePicker.setValue(original.getDeadline());
             statusLabel.setText(original.getStatus().getTitle());
         }
-        if (clients.isEmpty()) {
+        if (clientBox.getItems().isEmpty()) {
             messageLabel.setText("Список клиентов пуст. Сначала добавьте клиента.");
         }
         fieldsBox.disableProperty().bind(saveButton.disableProperty());
@@ -129,6 +131,7 @@ public class OrderFormController {
                 if (id == 0) {
                     return orderService.create(order);
                 }
+                order.setVersion(original.getVersion());
                 orderService.update(order);
                 return order;
             }, saved -> {

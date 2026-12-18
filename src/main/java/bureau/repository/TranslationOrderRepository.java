@@ -9,5 +9,5 @@ public interface TranslationOrderRepository {
     List<TranslationOrder> findAll();
     TranslationOrder findById(long id);
     boolean update(TranslationOrder order);
-    boolean delete(long id);
+    boolean archive(long id, long version);
 }
